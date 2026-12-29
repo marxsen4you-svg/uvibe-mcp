@@ -1,6 +1,7 @@
 {
   "name": "uvibe-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "mcpName": "io.github.marxsen4you-svg/uvibe-mcp",
   "description": "Local read-only MCP server for Uvibe (uvibe.dev) — React components, interactive materials, and design rules for AI coding agents.",
   "license": "MIT",
   "author": "Aaron Marxsen",
