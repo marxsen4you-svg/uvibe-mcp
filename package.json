@@ -1,0 +1,38 @@
+{
+  "name": "uvibe-mcp",
+  "version": "0.1.0",
+  "description": "Local read-only MCP server for Uvibe (uvibe.dev) — React components, interactive materials, and design rules for AI coding agents.",
+  "license": "MIT",
+  "author": "Aaron Marxsen",
+  "type": "module",
+  "bin": {
+    "uvibe-mcp": "./bin/uvibe-mcp.mjs"
+  },
+  "files": [
+    "bin/uvibe-mcp.mjs",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.txt",
+    "FONT-NOTICES.txt",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marxsen4you-svg/uvibe-mcp.git"
+  },
+  "homepage": "https://uvibe.dev",
+  "bugs": {
+    "url": "https://github.com/marxsen4you-svg/uvibe-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "design-system",
+    "react",
+    "claude-code",
+    "cursor",
+    "uvibe"
+  ]
+}
