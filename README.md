@@ -1,5 +1,7 @@
 # uvibe-mcp
 
+<a href="https://glama.ai/mcp/servers/marxsen4you-svg/uvibe-mcp"><img width="380" height="200" src="https://glama.ai/mcp/servers/marxsen4you-svg/uvibe-mcp/badge" alt="Uvibe MCP server" /></a>
+
 Local, read-only [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server for **[Uvibe](https://uvibe.dev)** — a free, source-available design system for AI coding agents.
 
 Uvibe gives your coding agent real, working React 19 components, interactive code-drawn materials, and a written design standard so it stops guessing spacing, typography, and focus states:
@@ -120,6 +122,10 @@ Once connected, ask your coding agent:
 - `LICENSE` — MIT License for the Uvibe MCP server and bundled Uvibe component sources.
 - `THIRD-PARTY-NOTICES.txt` — Licenses for third-party packages bundled into `bin/uvibe-mcp.mjs` (including `@modelcontextprotocol/server`, `zod`, and dependencies).
 - `FONT-NOTICES.txt` — Font license notices referenced by the Uvibe design system.
+
+## Glama listing
+
+uvibe-mcp is listed on Glama: [glama.ai/mcp/servers/marxsen4you-svg/uvibe-mcp](https://glama.ai/mcp/servers/marxsen4you-svg/uvibe-mcp). On the listing you can browse the server's tools and check its quality score, and test the server online using [MCP Inspector](https://glama.ai/mcp/inspector).
 
 ## Links
 
