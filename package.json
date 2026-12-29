@@ -6,7 +6,7 @@
   "author": "Aaron Marxsen",
   "type": "module",
   "bin": {
-    "uvibe-mcp": "./bin/uvibe-mcp.mjs"
+    "uvibe-mcp": "bin/uvibe-mcp.mjs"
   },
   "files": [
     "bin/uvibe-mcp.mjs",
