@@ -89,12 +89,28 @@ args = ["/full/path/to/uvibe-mcp/bin/uvibe-mcp.mjs"]
 UVIBE_SITE = "https://uvibe.dev"
 ```
 
-### Option 2: Run with `npx` *(coming soon)*
+### Option 2: Run with `npx` (npm)
 
-Once `uvibe-mcp` is published to npm, you will be able to run it directly without cloning:
+Run `uvibe-mcp` directly from npm without cloning:
 
 ```bash
 npx -y uvibe-mcp
+```
+
+MCP client configuration (Cline, Cursor, Claude Code, and other stdio MCP clients):
+
+```json
+{
+  "mcpServers": {
+    "uvibe": {
+      "command": "npx",
+      "args": ["-y", "uvibe-mcp"],
+      "env": {
+        "UVIBE_SITE": "https://uvibe.dev"
+      }
+    }
+  }
+}
 ```
 
 ### About `UVIBE_SITE`
