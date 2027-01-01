@@ -1,4 +1,4 @@
-/** Uvibe over MCP. Read-only: it answers from what was packed into it, touches no files and calls no network. */
+/** Uvibe over MCP. Read-only: it answers from what was packed into it, touches no files, and calls the license check only when a Pro kit is asked for. */
 import { McpServer } from "@modelcontextprotocol/server";
 import { serveStdio } from "@modelcontextprotocol/server/stdio";
 import * as z from "zod/v4";
@@ -6,6 +6,7 @@ import { brief, chainCode, componentCode } from "@/lib/brief";
 import { filesOf, itemById, pathOf, published, search, type Item } from "@/lib/catalog";
 import { contract, CONTRACT_VERSION, rulesText } from "@/lib/contract";
 import { designMd } from "@/lib/designmd";
+import { isProKit, KEY_SHAPE } from "@/lib/license-plans";
 import { byId, defaults } from "@/lib/registry";
 import { CHECKS, reviewCss, verdict } from "@/lib/standard";
 import { settingsOf, PRESETS } from "@/lib/theme";
@@ -13,21 +14,35 @@ import { recipeCss, recipeOf } from "@/ui/motion-recipe";
 import sources from "virtual:sources";
 
 const SITE = (process.env.UVIBE_SITE ?? "").replace(/\/$/, "");
+const KEY = (process.env.UVIBE_KEY ?? "").trim();
+const LICENSE = SITE || "https://uvibe.dev";
 const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
 const json = (o: object) => ({ ...text(JSON.stringify(o, null, 2)), structuredContent: o as Record<string, unknown> });
 const missing = (id: string) => ({ ...text(`There is nothing called "${id}". Use search_library to see what there is.`), isError: true });
+const locked = (id: string) => ({ ...text(`${id} is a Pro kit. Play with it on the site. Copying or installing its source needs a verified UVIBE_KEY in the MCP settings. Plans are at ${LICENSE}/pricing.`), isError: true });
 const brief_ = (i: Item) => ({ id: i.id, kind: i.kind, name: i.name, summary: i.summary, use: i.use, avoid: i.avoid });
 const codeOf = (i: Item) => (i.kind === "component" ? componentCode(i.id, defaults(byId(i.id)!)) : chainCode(i.id, recipeOf("arrive")));
 const command = (id: string) => (SITE ? `npx shadcn@latest add ${SITE}/r/${id}.json` : "");
 const id = z.string().max(40).describe("An id from search_library, such as dial or motion-mixer"), look = { readOnlyHint: true, openWorldHint: false };
+let licensed: Promise<boolean> | undefined;
+const hasLicense = () => licensed ??= (async () => {
+  if (!KEY_SHAPE.test(KEY)) return false;
+  try {
+    const r = await fetch(`${LICENSE}/v1/license/verify`, { headers: { authorization: `Bearer ${KEY}` }, signal: AbortSignal.timeout(8000) });
+    const j = await r.json() as { valid?: boolean };
+    return r.ok && j.valid === true;
+  } catch { return false; }
+})();
+const allowed = async (item: string) => !isProKit(item) || await hasLicense();
 
 export function build() {
-  const s = new McpServer({ name: "uvibe", version: "1.0.0" }, { capabilities: { tools: {} }, instructions: "Search first, then get_item for the props and source. Read get_design_rules before writing UI, and run review_css on the CSS you write before you finish. Everything here is free to copy." });
+  const s = new McpServer({ name: "uvibe", version: "1.0.0" }, { capabilities: { tools: {} }, instructions: "Search first, then get_item for the props and source. Read get_design_rules before writing UI, and run review_css on the CSS you write before you finish. The 17 components are free to copy. Motion Mixer and Motion Studio source needs a verified UVIBE_KEY." });
   s.registerTool("search_library", { title: "Search the library", description: "Find components, blocks and screens by what they are for. With no query it lists everything.", annotations: look, inputSchema: z.object({ query: z.string().max(120).default(""), kind: z.enum(["component", "block", "screen"]).optional() }) },
     async ({ query, kind }) => { const items = search(query, kind); return json({ count: items.length, of: published().length, items: items.map(brief_) }); });
   s.registerTool("get_item", { title: "Get one item", description: "Props, accessibility, usage and, if asked, the full source of one item and every file it needs.", annotations: look, inputSchema: z.object({ id, source: z.boolean().default(false).describe("Include the source files. They are long.") }) },
     async ({ id, source }) => {
       const i = itemById(id); if (!i) return missing(id);
+      if (source && !(await allowed(id))) return locked(id);
       const { access, status, starter: _, files: _f, ...rest } = i;
       return json({ ...rest, access, status, path: pathOf(i), dependencies: ["react@19"], props: byId(id)?.props ?? "See the interface at the top of the source file.", usage: codeOf(i), files: [...filesOf(id), "tokens.css"], ...(source && { source: Object.fromEntries([...filesOf(id), "tokens.css"].map((f) => [`components/living/${f}`, sources[f]])) }) });
     });

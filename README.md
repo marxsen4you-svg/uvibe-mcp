@@ -7,7 +7,7 @@ Local, read-only [Model Context Protocol (MCP)](https://modelcontextprotocol.io/
 Uvibe gives your coding agent real, working React 19 components, interactive code-drawn materials, and a written design standard so it stops guessing spacing, typography, and focus states:
 
 - **17 React components**, **1 block** (Motion Mixer), and **1 screen** (Motion Studio) — plain TypeScript and CSS, no extra dependencies
-- **22 interactive Living surface materials** (Ferrofluid, Reeded glass, Liquid chrome, and more) and **8 themes** — try them live at [uvibe.dev/playground](https://uvibe.dev/playground)
+- **29 interactive Living surface materials** (Ferrofluid, Reeded glass, Liquid chrome, and more) and **8 themes** — try them live at [uvibe.dev/playground](https://uvibe.dev/playground)
 - **Written design standard** ([uvibe.dev/standard](https://uvibe.dev/standard)) — one spacing scale, one type scale, grid/breakpoints, touch targets, contrast, and focus rules
 
 ## How it works
@@ -15,7 +15,7 @@ Uvibe gives your coding agent real, working React 19 components, interactive cod
 `uvibe-mcp` runs locally on your machine over stdio using **Node 20+**.
 
 - **Read-only:** answers entirely from the component registry and design rules packed inside `bin/uvibe-mcp.mjs`.
-- **Private & offline:** opens none of your files, sends nothing over the network, and requires no account or API key.
+- **Private & offline by default:** opens none of your files and requires no account. It stays offline unless a Pro kit is requested with `UVIBE_KEY` set, in which case it checks that key with `https://uvibe.dev`.
 
 ## Tools
 
@@ -122,6 +122,12 @@ npx shadcn@latest add https://uvibe.dev/r/dial.json
 ```
 
 Without `UVIBE_SITE`, `get_install` omits the CLI command and your agent can still write the component source files directly from `get_item`.
+
+### About `UVIBE_KEY`
+
+The 17 React components are free to copy. Motion Mixer and Motion Studio are Pro kits: `get_item` with `source: true` returns their source only when `UVIBE_KEY` is set to a verified key. Without one, the server tells the agent that the kit is Pro and points to plans at [https://uvibe.dev/pricing](https://uvibe.dev/pricing).
+
+Pass the key in the MCP client `env`, for example `"UVIBE_KEY": "uvibe_live_..."` beside `UVIBE_SITE`.
 
 ## Prompts to try
 
